@@ -7,6 +7,16 @@ const { filterTasksAdvanced } = require('../js/advancedFilters');
 
 describe('Advanced Task Filtering', () => {
   // Sample test data
+  // Generate dates relative to today to keep tests stable over time
+  const today = new Date();
+  // Keep future dates outside the current week to avoid accidental inclusion in 'due this week' test
+  const future1 = new Date(today);
+  future1.setDate(today.getDate() + 10);
+  const future2 = new Date(today);
+  future2.setDate(today.getDate() + 11);
+  const past = new Date(today);
+  past.setDate(today.getDate() - 30);
+
   const mockTasks = [
     {
       id: '1',
@@ -22,7 +32,7 @@ describe('Advanced Task Filtering', () => {
       categoryId: 'work',
       priority: 'medium',
       status: 'in-progress',
-      dueDate: '2025-12-20' // Future date
+      dueDate: future1.toISOString().split('T')[0]
     },
     {
       id: '3',
@@ -30,7 +40,7 @@ describe('Advanced Task Filtering', () => {
       categoryId: 'personal',
       priority: 'low',
       status: 'completed',
-      dueDate: '2025-12-18' // Future date
+      dueDate: future2.toISOString().split('T')[0]
     },
     {
       id: '4',
@@ -38,7 +48,7 @@ describe('Advanced Task Filtering', () => {
       categoryId: 'shopping',
       priority: 'high',
       status: 'pending',
-      dueDate: '2024-12-08' // Past date - overdue
+      dueDate: past.toISOString().split('T')[0] // Past date - overdue
     }
   ];
 

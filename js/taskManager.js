@@ -25,7 +25,10 @@ class TaskManager {
 
     // Load tasks from storage
     loadTasks() {
-        this.tasks = window.TaskManagerStorage.getTasks();
+        // Defensive: ensure storage is available (tests may not set it)
+        this.tasks = (window.TaskManagerStorage && typeof window.TaskManagerStorage.getTasks === 'function')
+            ? window.TaskManagerStorage.getTasks()
+            : [];
         this.applyFiltersAndSort();
     }
 
@@ -474,3 +477,7 @@ if (typeof window !== 'undefined') {
 
 // Export for testing
 module.exports = taskManager;
+// Also export the class for isolated unit testing
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports.TaskManager = TaskManager;
+}

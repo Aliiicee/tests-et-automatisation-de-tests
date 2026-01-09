@@ -21,6 +21,7 @@
   },
   "jest": {
     "testEnvironment": "jsdom",
+    "setupFiles": ["<rootDir>/tests/jest.setup.js"],
     "collectCoverageFrom": [
       "js/**/*.js",
       "!js/app.js"
